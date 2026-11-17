@@ -1,12 +1,27 @@
-﻿import Link from "next/link";
-import type { ReactNode } from "react";
+﻿import type { ReactNode } from "react";
 import { prisma } from "@/lib/prisma";
 import { logout } from "@/app/actions/auth";
 import StaffNav from "@/app/components/StaffNav";
 import { requireUser } from "@/lib/dal";
 import { redirect } from "next/navigation";
 
+
 type BedStatus = "AVAILABLE" | "OCCUPIED" | "MAINTENANCE";
+
+type LinkProps = {
+  href: string;
+  className?: string;
+  children?: ReactNode;
+  [key: string]: unknown;
+};
+
+function Link({ href, className, children, ...props }: LinkProps) {
+  return (
+    <a href={href} className={className} {...props}>
+      {children}
+    </a>
+  );
+}
 
 const STATUS: Record<BedStatus, { label: string; bar: string }> = {
   AVAILABLE: { label: "Available", bar: "#14907F" },
@@ -93,6 +108,11 @@ function statusClass(status: string) {
 
 export default async function DashboardPage() {
   const user = await requireUser();
+
+  if (!user) {
+    redirect("/login");
+    return;
+  }
 
   if (user.role === "STUDENT") {
     const student = await prisma.student.findUnique({
@@ -192,7 +212,7 @@ export default async function DashboardPage() {
 
     const outstanding = Math.max(0, totalFees - totalPaid);
 
-    const firstName = user.name.split(" ")[0];
+    const firstName = user?.name?.split(" ")[0] ?? "User";
 
     const today = new Date().toLocaleDateString("en-GB", {
       weekday: "long",
@@ -513,7 +533,7 @@ export default async function DashboardPage() {
     );
   }
 
-  if (user.role !== "ADMIN" && user.role !== "WARDEN") {
+  if (user?.role !== "ADMIN" && user?.role !== "WARDEN") {
     redirect("/login");
   }
 
@@ -622,11 +642,12 @@ export default async function DashboardPage() {
     year: "numeric",
   });
 
-  const firstName = user.name.split(" ")[0];
+  const firstName = user?.name?.split(" ")[0] ?? "User";
+  const staffUser = user ?? { name: "User", role: "ADMIN" };
 
   return (
     <>
-      <StaffNav user={user} />
+      <StaffNav user={staffUser} />
 
       <main className="mx-auto max-w-6xl space-y-5 px-4 py-6">
         <div>
