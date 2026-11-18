@@ -252,9 +252,9 @@ export type RoomWhereInput = {
   monthlyRent?: Prisma.DecimalFilter<"Room"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   amenities?: Prisma.StringNullableListFilter<"Room">
   isActive?: Prisma.BoolFilter<"Room"> | boolean
-  building?: Prisma.XOR<Prisma.BuildingScalarRelationFilter, Prisma.BuildingWhereInput>
   beds?: Prisma.BedListRelationFilter
   complaints?: Prisma.ComplaintListRelationFilter
+  building?: Prisma.XOR<Prisma.BuildingScalarRelationFilter, Prisma.BuildingWhereInput>
 }
 
 export type RoomOrderByWithRelationInput = {
@@ -267,9 +267,9 @@ export type RoomOrderByWithRelationInput = {
   monthlyRent?: Prisma.SortOrder
   amenities?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
-  building?: Prisma.BuildingOrderByWithRelationInput
   beds?: Prisma.BedOrderByRelationAggregateInput
   complaints?: Prisma.ComplaintOrderByRelationAggregateInput
+  building?: Prisma.BuildingOrderByWithRelationInput
 }
 
 export type RoomWhereUniqueInput = Prisma.AtLeast<{
@@ -286,9 +286,9 @@ export type RoomWhereUniqueInput = Prisma.AtLeast<{
   monthlyRent?: Prisma.DecimalFilter<"Room"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   amenities?: Prisma.StringNullableListFilter<"Room">
   isActive?: Prisma.BoolFilter<"Room"> | boolean
-  building?: Prisma.XOR<Prisma.BuildingScalarRelationFilter, Prisma.BuildingWhereInput>
   beds?: Prisma.BedListRelationFilter
   complaints?: Prisma.ComplaintListRelationFilter
+  building?: Prisma.XOR<Prisma.BuildingScalarRelationFilter, Prisma.BuildingWhereInput>
 }, "id" | "buildingId_roomNumber">
 
 export type RoomOrderByWithAggregationInput = {
@@ -332,9 +332,9 @@ export type RoomCreateInput = {
   monthlyRent: runtime.Decimal | runtime.DecimalJsLike | number | string
   amenities?: Prisma.RoomCreateamenitiesInput | string[]
   isActive?: boolean
-  building: Prisma.BuildingCreateNestedOneWithoutRoomsInput
   beds?: Prisma.BedCreateNestedManyWithoutRoomInput
   complaints?: Prisma.ComplaintCreateNestedManyWithoutRoomInput
+  building: Prisma.BuildingCreateNestedOneWithoutRoomsInput
 }
 
 export type RoomUncheckedCreateInput = {
@@ -360,9 +360,9 @@ export type RoomUpdateInput = {
   monthlyRent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   amenities?: Prisma.RoomUpdateamenitiesInput | string[]
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  building?: Prisma.BuildingUpdateOneRequiredWithoutRoomsNestedInput
   beds?: Prisma.BedUpdateManyWithoutRoomNestedInput
   complaints?: Prisma.ComplaintUpdateManyWithoutRoomNestedInput
+  building?: Prisma.BuildingUpdateOneRequiredWithoutRoomsNestedInput
 }
 
 export type RoomUncheckedUpdateInput = {
@@ -662,8 +662,8 @@ export type RoomCreateWithoutBedsInput = {
   monthlyRent: runtime.Decimal | runtime.DecimalJsLike | number | string
   amenities?: Prisma.RoomCreateamenitiesInput | string[]
   isActive?: boolean
-  building: Prisma.BuildingCreateNestedOneWithoutRoomsInput
   complaints?: Prisma.ComplaintCreateNestedManyWithoutRoomInput
+  building: Prisma.BuildingCreateNestedOneWithoutRoomsInput
 }
 
 export type RoomUncheckedCreateWithoutBedsInput = {
@@ -704,8 +704,8 @@ export type RoomUpdateWithoutBedsInput = {
   monthlyRent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   amenities?: Prisma.RoomUpdateamenitiesInput | string[]
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  building?: Prisma.BuildingUpdateOneRequiredWithoutRoomsNestedInput
   complaints?: Prisma.ComplaintUpdateManyWithoutRoomNestedInput
+  building?: Prisma.BuildingUpdateOneRequiredWithoutRoomsNestedInput
 }
 
 export type RoomUncheckedUpdateWithoutBedsInput = {
@@ -730,8 +730,8 @@ export type RoomCreateWithoutComplaintsInput = {
   monthlyRent: runtime.Decimal | runtime.DecimalJsLike | number | string
   amenities?: Prisma.RoomCreateamenitiesInput | string[]
   isActive?: boolean
-  building: Prisma.BuildingCreateNestedOneWithoutRoomsInput
   beds?: Prisma.BedCreateNestedManyWithoutRoomInput
+  building: Prisma.BuildingCreateNestedOneWithoutRoomsInput
 }
 
 export type RoomUncheckedCreateWithoutComplaintsInput = {
@@ -772,8 +772,8 @@ export type RoomUpdateWithoutComplaintsInput = {
   monthlyRent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   amenities?: Prisma.RoomUpdateamenitiesInput | string[]
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  building?: Prisma.BuildingUpdateOneRequiredWithoutRoomsNestedInput
   beds?: Prisma.BedUpdateManyWithoutRoomNestedInput
+  building?: Prisma.BuildingUpdateOneRequiredWithoutRoomsNestedInput
 }
 
 export type RoomUncheckedUpdateWithoutComplaintsInput = {
@@ -887,9 +887,9 @@ export type RoomSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   monthlyRent?: boolean
   amenities?: boolean
   isActive?: boolean
-  building?: boolean | Prisma.BuildingDefaultArgs<ExtArgs>
   beds?: boolean | Prisma.Room$bedsArgs<ExtArgs>
   complaints?: boolean | Prisma.Room$complaintsArgs<ExtArgs>
+  building?: boolean | Prisma.BuildingDefaultArgs<ExtArgs>
   _count?: boolean | Prisma.RoomCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["room"]>
 
@@ -933,9 +933,9 @@ export type RoomSelectScalar = {
 
 export type RoomOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "buildingId" | "roomNumber" | "floor" | "type" | "capacity" | "monthlyRent" | "amenities" | "isActive", ExtArgs["result"]["room"]>
 export type RoomInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  building?: boolean | Prisma.BuildingDefaultArgs<ExtArgs>
   beds?: boolean | Prisma.Room$bedsArgs<ExtArgs>
   complaints?: boolean | Prisma.Room$complaintsArgs<ExtArgs>
+  building?: boolean | Prisma.BuildingDefaultArgs<ExtArgs>
   _count?: boolean | Prisma.RoomCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type RoomIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -948,9 +948,9 @@ export type RoomIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
 export type $RoomPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Room"
   objects: {
-    building: Prisma.$BuildingPayload<ExtArgs>
     beds: Prisma.$BedPayload<ExtArgs>[]
     complaints: Prisma.$ComplaintPayload<ExtArgs>[]
+    building: Prisma.$BuildingPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1356,9 +1356,9 @@ readonly fields: RoomFieldRefs;
  */
 export interface Prisma__RoomClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  building<T extends Prisma.BuildingDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BuildingDefaultArgs<ExtArgs>>): Prisma.Prisma__BuildingClient<runtime.Types.Result.GetResult<Prisma.$BuildingPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   beds<T extends Prisma.Room$bedsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Room$bedsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BedPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   complaints<T extends Prisma.Room$complaintsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Room$complaintsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ComplaintPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  building<T extends Prisma.BuildingDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BuildingDefaultArgs<ExtArgs>>): Prisma.Prisma__BuildingClient<runtime.Types.Result.GetResult<Prisma.$BuildingPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.

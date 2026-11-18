@@ -222,8 +222,8 @@ export type ComplaintWhereInput = {
   resolution?: Prisma.StringNullableFilter<"Complaint"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Complaint"> | Date | string
   resolvedAt?: Prisma.DateTimeNullableFilter<"Complaint"> | Date | string | null
-  student?: Prisma.XOR<Prisma.StudentScalarRelationFilter, Prisma.StudentWhereInput>
   room?: Prisma.XOR<Prisma.RoomNullableScalarRelationFilter, Prisma.RoomWhereInput> | null
+  student?: Prisma.XOR<Prisma.StudentScalarRelationFilter, Prisma.StudentWhereInput>
 }
 
 export type ComplaintOrderByWithRelationInput = {
@@ -237,8 +237,8 @@ export type ComplaintOrderByWithRelationInput = {
   resolution?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   resolvedAt?: Prisma.SortOrderInput | Prisma.SortOrder
-  student?: Prisma.StudentOrderByWithRelationInput
   room?: Prisma.RoomOrderByWithRelationInput
+  student?: Prisma.StudentOrderByWithRelationInput
 }
 
 export type ComplaintWhereUniqueInput = Prisma.AtLeast<{
@@ -255,8 +255,8 @@ export type ComplaintWhereUniqueInput = Prisma.AtLeast<{
   resolution?: Prisma.StringNullableFilter<"Complaint"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Complaint"> | Date | string
   resolvedAt?: Prisma.DateTimeNullableFilter<"Complaint"> | Date | string | null
-  student?: Prisma.XOR<Prisma.StudentScalarRelationFilter, Prisma.StudentWhereInput>
   room?: Prisma.XOR<Prisma.RoomNullableScalarRelationFilter, Prisma.RoomWhereInput> | null
+  student?: Prisma.XOR<Prisma.StudentScalarRelationFilter, Prisma.StudentWhereInput>
 }, "id">
 
 export type ComplaintOrderByWithAggregationInput = {
@@ -300,8 +300,8 @@ export type ComplaintCreateInput = {
   resolution?: string | null
   createdAt?: Date | string
   resolvedAt?: Date | string | null
-  student: Prisma.StudentCreateNestedOneWithoutComplaintsInput
   room?: Prisma.RoomCreateNestedOneWithoutComplaintsInput
+  student: Prisma.StudentCreateNestedOneWithoutComplaintsInput
 }
 
 export type ComplaintUncheckedCreateInput = {
@@ -326,8 +326,8 @@ export type ComplaintUpdateInput = {
   resolution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   resolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  student?: Prisma.StudentUpdateOneRequiredWithoutComplaintsNestedInput
   room?: Prisma.RoomUpdateOneWithoutComplaintsNestedInput
+  student?: Prisma.StudentUpdateOneRequiredWithoutComplaintsNestedInput
 }
 
 export type ComplaintUncheckedUpdateInput = {
@@ -746,8 +746,8 @@ export type ComplaintSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   resolution?: boolean
   createdAt?: boolean
   resolvedAt?: boolean
-  student?: boolean | Prisma.StudentDefaultArgs<ExtArgs>
   room?: boolean | Prisma.Complaint$roomArgs<ExtArgs>
+  student?: boolean | Prisma.StudentDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["complaint"]>
 
 export type ComplaintSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -761,8 +761,8 @@ export type ComplaintSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ext
   resolution?: boolean
   createdAt?: boolean
   resolvedAt?: boolean
-  student?: boolean | Prisma.StudentDefaultArgs<ExtArgs>
   room?: boolean | Prisma.Complaint$roomArgs<ExtArgs>
+  student?: boolean | Prisma.StudentDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["complaint"]>
 
 export type ComplaintSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -776,8 +776,8 @@ export type ComplaintSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ext
   resolution?: boolean
   createdAt?: boolean
   resolvedAt?: boolean
-  student?: boolean | Prisma.StudentDefaultArgs<ExtArgs>
   room?: boolean | Prisma.Complaint$roomArgs<ExtArgs>
+  student?: boolean | Prisma.StudentDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["complaint"]>
 
 export type ComplaintSelectScalar = {
@@ -795,23 +795,23 @@ export type ComplaintSelectScalar = {
 
 export type ComplaintOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "studentId" | "roomId" | "title" | "description" | "priority" | "status" | "resolution" | "createdAt" | "resolvedAt", ExtArgs["result"]["complaint"]>
 export type ComplaintInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  student?: boolean | Prisma.StudentDefaultArgs<ExtArgs>
   room?: boolean | Prisma.Complaint$roomArgs<ExtArgs>
+  student?: boolean | Prisma.StudentDefaultArgs<ExtArgs>
 }
 export type ComplaintIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  student?: boolean | Prisma.StudentDefaultArgs<ExtArgs>
   room?: boolean | Prisma.Complaint$roomArgs<ExtArgs>
+  student?: boolean | Prisma.StudentDefaultArgs<ExtArgs>
 }
 export type ComplaintIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  student?: boolean | Prisma.StudentDefaultArgs<ExtArgs>
   room?: boolean | Prisma.Complaint$roomArgs<ExtArgs>
+  student?: boolean | Prisma.StudentDefaultArgs<ExtArgs>
 }
 
 export type $ComplaintPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Complaint"
   objects: {
-    student: Prisma.$StudentPayload<ExtArgs>
     room: Prisma.$RoomPayload<ExtArgs> | null
+    student: Prisma.$StudentPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1218,8 +1218,8 @@ readonly fields: ComplaintFieldRefs;
  */
 export interface Prisma__ComplaintClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  student<T extends Prisma.StudentDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StudentDefaultArgs<ExtArgs>>): Prisma.Prisma__StudentClient<runtime.Types.Result.GetResult<Prisma.$StudentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   room<T extends Prisma.Complaint$roomArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Complaint$roomArgs<ExtArgs>>): Prisma.Prisma__RoomClient<runtime.Types.Result.GetResult<Prisma.$RoomPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  student<T extends Prisma.StudentDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StudentDefaultArgs<ExtArgs>>): Prisma.Prisma__StudentClient<runtime.Types.Result.GetResult<Prisma.$StudentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.

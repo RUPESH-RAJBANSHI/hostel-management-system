@@ -214,9 +214,9 @@ export type AllocationWhereInput = {
   notes?: Prisma.StringNullableFilter<"Allocation"> | string | null
   allocatedById?: Prisma.StringNullableFilter<"Allocation"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Allocation"> | Date | string
-  student?: Prisma.XOR<Prisma.StudentScalarRelationFilter, Prisma.StudentWhereInput>
-  bed?: Prisma.XOR<Prisma.BedScalarRelationFilter, Prisma.BedWhereInput>
   allocatedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  bed?: Prisma.XOR<Prisma.BedScalarRelationFilter, Prisma.BedWhereInput>
+  student?: Prisma.XOR<Prisma.StudentScalarRelationFilter, Prisma.StudentWhereInput>
 }
 
 export type AllocationOrderByWithRelationInput = {
@@ -229,9 +229,9 @@ export type AllocationOrderByWithRelationInput = {
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
   allocatedById?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
-  student?: Prisma.StudentOrderByWithRelationInput
-  bed?: Prisma.BedOrderByWithRelationInput
   allocatedBy?: Prisma.UserOrderByWithRelationInput
+  bed?: Prisma.BedOrderByWithRelationInput
+  student?: Prisma.StudentOrderByWithRelationInput
 }
 
 export type AllocationWhereUniqueInput = Prisma.AtLeast<{
@@ -247,9 +247,9 @@ export type AllocationWhereUniqueInput = Prisma.AtLeast<{
   notes?: Prisma.StringNullableFilter<"Allocation"> | string | null
   allocatedById?: Prisma.StringNullableFilter<"Allocation"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Allocation"> | Date | string
-  student?: Prisma.XOR<Prisma.StudentScalarRelationFilter, Prisma.StudentWhereInput>
-  bed?: Prisma.XOR<Prisma.BedScalarRelationFilter, Prisma.BedWhereInput>
   allocatedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  bed?: Prisma.XOR<Prisma.BedScalarRelationFilter, Prisma.BedWhereInput>
+  student?: Prisma.XOR<Prisma.StudentScalarRelationFilter, Prisma.StudentWhereInput>
 }, "id">
 
 export type AllocationOrderByWithAggregationInput = {
@@ -289,9 +289,9 @@ export type AllocationCreateInput = {
   status?: $Enums.AllocationStatus
   notes?: string | null
   createdAt?: Date | string
-  student: Prisma.StudentCreateNestedOneWithoutAllocationsInput
-  bed: Prisma.BedCreateNestedOneWithoutAllocationsInput
   allocatedBy?: Prisma.UserCreateNestedOneWithoutAllocationsInput
+  bed: Prisma.BedCreateNestedOneWithoutAllocationsInput
+  student: Prisma.StudentCreateNestedOneWithoutAllocationsInput
 }
 
 export type AllocationUncheckedCreateInput = {
@@ -313,9 +313,9 @@ export type AllocationUpdateInput = {
   status?: Prisma.EnumAllocationStatusFieldUpdateOperationsInput | $Enums.AllocationStatus
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  student?: Prisma.StudentUpdateOneRequiredWithoutAllocationsNestedInput
-  bed?: Prisma.BedUpdateOneRequiredWithoutAllocationsNestedInput
   allocatedBy?: Prisma.UserUpdateOneWithoutAllocationsNestedInput
+  bed?: Prisma.BedUpdateOneRequiredWithoutAllocationsNestedInput
+  student?: Prisma.StudentUpdateOneRequiredWithoutAllocationsNestedInput
 }
 
 export type AllocationUncheckedUpdateInput = {
@@ -546,8 +546,8 @@ export type AllocationCreateWithoutAllocatedByInput = {
   status?: $Enums.AllocationStatus
   notes?: string | null
   createdAt?: Date | string
-  student: Prisma.StudentCreateNestedOneWithoutAllocationsInput
   bed: Prisma.BedCreateNestedOneWithoutAllocationsInput
+  student: Prisma.StudentCreateNestedOneWithoutAllocationsInput
 }
 
 export type AllocationUncheckedCreateWithoutAllocatedByInput = {
@@ -609,8 +609,8 @@ export type AllocationCreateWithoutStudentInput = {
   status?: $Enums.AllocationStatus
   notes?: string | null
   createdAt?: Date | string
-  bed: Prisma.BedCreateNestedOneWithoutAllocationsInput
   allocatedBy?: Prisma.UserCreateNestedOneWithoutAllocationsInput
+  bed: Prisma.BedCreateNestedOneWithoutAllocationsInput
 }
 
 export type AllocationUncheckedCreateWithoutStudentInput = {
@@ -657,8 +657,8 @@ export type AllocationCreateWithoutBedInput = {
   status?: $Enums.AllocationStatus
   notes?: string | null
   createdAt?: Date | string
-  student: Prisma.StudentCreateNestedOneWithoutAllocationsInput
   allocatedBy?: Prisma.UserCreateNestedOneWithoutAllocationsInput
+  student: Prisma.StudentCreateNestedOneWithoutAllocationsInput
 }
 
 export type AllocationUncheckedCreateWithoutBedInput = {
@@ -716,8 +716,8 @@ export type AllocationUpdateWithoutAllocatedByInput = {
   status?: Prisma.EnumAllocationStatusFieldUpdateOperationsInput | $Enums.AllocationStatus
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  student?: Prisma.StudentUpdateOneRequiredWithoutAllocationsNestedInput
   bed?: Prisma.BedUpdateOneRequiredWithoutAllocationsNestedInput
+  student?: Prisma.StudentUpdateOneRequiredWithoutAllocationsNestedInput
 }
 
 export type AllocationUncheckedUpdateWithoutAllocatedByInput = {
@@ -760,8 +760,8 @@ export type AllocationUpdateWithoutStudentInput = {
   status?: Prisma.EnumAllocationStatusFieldUpdateOperationsInput | $Enums.AllocationStatus
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  bed?: Prisma.BedUpdateOneRequiredWithoutAllocationsNestedInput
   allocatedBy?: Prisma.UserUpdateOneWithoutAllocationsNestedInput
+  bed?: Prisma.BedUpdateOneRequiredWithoutAllocationsNestedInput
 }
 
 export type AllocationUncheckedUpdateWithoutStudentInput = {
@@ -804,8 +804,8 @@ export type AllocationUpdateWithoutBedInput = {
   status?: Prisma.EnumAllocationStatusFieldUpdateOperationsInput | $Enums.AllocationStatus
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  student?: Prisma.StudentUpdateOneRequiredWithoutAllocationsNestedInput
   allocatedBy?: Prisma.UserUpdateOneWithoutAllocationsNestedInput
+  student?: Prisma.StudentUpdateOneRequiredWithoutAllocationsNestedInput
 }
 
 export type AllocationUncheckedUpdateWithoutBedInput = {
@@ -842,9 +842,9 @@ export type AllocationSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   notes?: boolean
   allocatedById?: boolean
   createdAt?: boolean
-  student?: boolean | Prisma.StudentDefaultArgs<ExtArgs>
-  bed?: boolean | Prisma.BedDefaultArgs<ExtArgs>
   allocatedBy?: boolean | Prisma.Allocation$allocatedByArgs<ExtArgs>
+  bed?: boolean | Prisma.BedDefaultArgs<ExtArgs>
+  student?: boolean | Prisma.StudentDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["allocation"]>
 
 export type AllocationSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -857,9 +857,9 @@ export type AllocationSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   notes?: boolean
   allocatedById?: boolean
   createdAt?: boolean
-  student?: boolean | Prisma.StudentDefaultArgs<ExtArgs>
-  bed?: boolean | Prisma.BedDefaultArgs<ExtArgs>
   allocatedBy?: boolean | Prisma.Allocation$allocatedByArgs<ExtArgs>
+  bed?: boolean | Prisma.BedDefaultArgs<ExtArgs>
+  student?: boolean | Prisma.StudentDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["allocation"]>
 
 export type AllocationSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -872,9 +872,9 @@ export type AllocationSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   notes?: boolean
   allocatedById?: boolean
   createdAt?: boolean
-  student?: boolean | Prisma.StudentDefaultArgs<ExtArgs>
-  bed?: boolean | Prisma.BedDefaultArgs<ExtArgs>
   allocatedBy?: boolean | Prisma.Allocation$allocatedByArgs<ExtArgs>
+  bed?: boolean | Prisma.BedDefaultArgs<ExtArgs>
+  student?: boolean | Prisma.StudentDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["allocation"]>
 
 export type AllocationSelectScalar = {
@@ -891,27 +891,27 @@ export type AllocationSelectScalar = {
 
 export type AllocationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "studentId" | "bedId" | "startDate" | "endDate" | "status" | "notes" | "allocatedById" | "createdAt", ExtArgs["result"]["allocation"]>
 export type AllocationInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  student?: boolean | Prisma.StudentDefaultArgs<ExtArgs>
-  bed?: boolean | Prisma.BedDefaultArgs<ExtArgs>
   allocatedBy?: boolean | Prisma.Allocation$allocatedByArgs<ExtArgs>
+  bed?: boolean | Prisma.BedDefaultArgs<ExtArgs>
+  student?: boolean | Prisma.StudentDefaultArgs<ExtArgs>
 }
 export type AllocationIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  student?: boolean | Prisma.StudentDefaultArgs<ExtArgs>
-  bed?: boolean | Prisma.BedDefaultArgs<ExtArgs>
   allocatedBy?: boolean | Prisma.Allocation$allocatedByArgs<ExtArgs>
+  bed?: boolean | Prisma.BedDefaultArgs<ExtArgs>
+  student?: boolean | Prisma.StudentDefaultArgs<ExtArgs>
 }
 export type AllocationIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  student?: boolean | Prisma.StudentDefaultArgs<ExtArgs>
-  bed?: boolean | Prisma.BedDefaultArgs<ExtArgs>
   allocatedBy?: boolean | Prisma.Allocation$allocatedByArgs<ExtArgs>
+  bed?: boolean | Prisma.BedDefaultArgs<ExtArgs>
+  student?: boolean | Prisma.StudentDefaultArgs<ExtArgs>
 }
 
 export type $AllocationPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Allocation"
   objects: {
-    student: Prisma.$StudentPayload<ExtArgs>
-    bed: Prisma.$BedPayload<ExtArgs>
     allocatedBy: Prisma.$UserPayload<ExtArgs> | null
+    bed: Prisma.$BedPayload<ExtArgs>
+    student: Prisma.$StudentPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1317,9 +1317,9 @@ readonly fields: AllocationFieldRefs;
  */
 export interface Prisma__AllocationClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  student<T extends Prisma.StudentDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StudentDefaultArgs<ExtArgs>>): Prisma.Prisma__StudentClient<runtime.Types.Result.GetResult<Prisma.$StudentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  bed<T extends Prisma.BedDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BedDefaultArgs<ExtArgs>>): Prisma.Prisma__BedClient<runtime.Types.Result.GetResult<Prisma.$BedPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   allocatedBy<T extends Prisma.Allocation$allocatedByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Allocation$allocatedByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  bed<T extends Prisma.BedDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BedDefaultArgs<ExtArgs>>): Prisma.Prisma__BedClient<runtime.Types.Result.GetResult<Prisma.$BedPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  student<T extends Prisma.StudentDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StudentDefaultArgs<ExtArgs>>): Prisma.Prisma__StudentClient<runtime.Types.Result.GetResult<Prisma.$StudentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.

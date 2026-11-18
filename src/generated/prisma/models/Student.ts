@@ -270,12 +270,12 @@ export type StudentWhereInput = {
   checkOutDate?: Prisma.DateTimeNullableFilter<"Student"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Student"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Student"> | Date | string
-  user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   allocations?: Prisma.AllocationListRelationFilter
-  fees?: Prisma.FeeListRelationFilter
   complaints?: Prisma.ComplaintListRelationFilter
-  visitors?: Prisma.VisitorListRelationFilter
+  fees?: Prisma.FeeListRelationFilter
   leaveRequests?: Prisma.LeaveRequestListRelationFilter
+  user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  visitors?: Prisma.VisitorListRelationFilter
 }
 
 export type StudentOrderByWithRelationInput = {
@@ -295,12 +295,12 @@ export type StudentOrderByWithRelationInput = {
   checkOutDate?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-  user?: Prisma.UserOrderByWithRelationInput
   allocations?: Prisma.AllocationOrderByRelationAggregateInput
-  fees?: Prisma.FeeOrderByRelationAggregateInput
   complaints?: Prisma.ComplaintOrderByRelationAggregateInput
-  visitors?: Prisma.VisitorOrderByRelationAggregateInput
+  fees?: Prisma.FeeOrderByRelationAggregateInput
   leaveRequests?: Prisma.LeaveRequestOrderByRelationAggregateInput
+  user?: Prisma.UserOrderByWithRelationInput
+  visitors?: Prisma.VisitorOrderByRelationAggregateInput
 }
 
 export type StudentWhereUniqueInput = Prisma.AtLeast<{
@@ -323,12 +323,12 @@ export type StudentWhereUniqueInput = Prisma.AtLeast<{
   checkOutDate?: Prisma.DateTimeNullableFilter<"Student"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Student"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Student"> | Date | string
-  user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   allocations?: Prisma.AllocationListRelationFilter
-  fees?: Prisma.FeeListRelationFilter
   complaints?: Prisma.ComplaintListRelationFilter
-  visitors?: Prisma.VisitorListRelationFilter
+  fees?: Prisma.FeeListRelationFilter
   leaveRequests?: Prisma.LeaveRequestListRelationFilter
+  user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  visitors?: Prisma.VisitorListRelationFilter
 }, "id" | "userId" | "studentCode">
 
 export type StudentOrderByWithAggregationInput = {
@@ -391,12 +391,12 @@ export type StudentCreateInput = {
   checkOutDate?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  user: Prisma.UserCreateNestedOneWithoutStudentInput
   allocations?: Prisma.AllocationCreateNestedManyWithoutStudentInput
-  fees?: Prisma.FeeCreateNestedManyWithoutStudentInput
   complaints?: Prisma.ComplaintCreateNestedManyWithoutStudentInput
-  visitors?: Prisma.VisitorCreateNestedManyWithoutStudentInput
+  fees?: Prisma.FeeCreateNestedManyWithoutStudentInput
   leaveRequests?: Prisma.LeaveRequestCreateNestedManyWithoutStudentInput
+  user: Prisma.UserCreateNestedOneWithoutStudentInput
+  visitors?: Prisma.VisitorCreateNestedManyWithoutStudentInput
 }
 
 export type StudentUncheckedCreateInput = {
@@ -417,10 +417,10 @@ export type StudentUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   allocations?: Prisma.AllocationUncheckedCreateNestedManyWithoutStudentInput
-  fees?: Prisma.FeeUncheckedCreateNestedManyWithoutStudentInput
   complaints?: Prisma.ComplaintUncheckedCreateNestedManyWithoutStudentInput
-  visitors?: Prisma.VisitorUncheckedCreateNestedManyWithoutStudentInput
+  fees?: Prisma.FeeUncheckedCreateNestedManyWithoutStudentInput
   leaveRequests?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutStudentInput
+  visitors?: Prisma.VisitorUncheckedCreateNestedManyWithoutStudentInput
 }
 
 export type StudentUpdateInput = {
@@ -439,12 +439,12 @@ export type StudentUpdateInput = {
   checkOutDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  user?: Prisma.UserUpdateOneRequiredWithoutStudentNestedInput
   allocations?: Prisma.AllocationUpdateManyWithoutStudentNestedInput
-  fees?: Prisma.FeeUpdateManyWithoutStudentNestedInput
   complaints?: Prisma.ComplaintUpdateManyWithoutStudentNestedInput
-  visitors?: Prisma.VisitorUpdateManyWithoutStudentNestedInput
+  fees?: Prisma.FeeUpdateManyWithoutStudentNestedInput
   leaveRequests?: Prisma.LeaveRequestUpdateManyWithoutStudentNestedInput
+  user?: Prisma.UserUpdateOneRequiredWithoutStudentNestedInput
+  visitors?: Prisma.VisitorUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentUncheckedUpdateInput = {
@@ -465,10 +465,10 @@ export type StudentUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   allocations?: Prisma.AllocationUncheckedUpdateManyWithoutStudentNestedInput
-  fees?: Prisma.FeeUncheckedUpdateManyWithoutStudentNestedInput
   complaints?: Prisma.ComplaintUncheckedUpdateManyWithoutStudentNestedInput
-  visitors?: Prisma.VisitorUncheckedUpdateManyWithoutStudentNestedInput
+  fees?: Prisma.FeeUncheckedUpdateManyWithoutStudentNestedInput
   leaveRequests?: Prisma.LeaveRequestUncheckedUpdateManyWithoutStudentNestedInput
+  visitors?: Prisma.VisitorUncheckedUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentCreateManyInput = {
@@ -721,10 +721,10 @@ export type StudentCreateWithoutUserInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   allocations?: Prisma.AllocationCreateNestedManyWithoutStudentInput
-  fees?: Prisma.FeeCreateNestedManyWithoutStudentInput
   complaints?: Prisma.ComplaintCreateNestedManyWithoutStudentInput
-  visitors?: Prisma.VisitorCreateNestedManyWithoutStudentInput
+  fees?: Prisma.FeeCreateNestedManyWithoutStudentInput
   leaveRequests?: Prisma.LeaveRequestCreateNestedManyWithoutStudentInput
+  visitors?: Prisma.VisitorCreateNestedManyWithoutStudentInput
 }
 
 export type StudentUncheckedCreateWithoutUserInput = {
@@ -744,10 +744,10 @@ export type StudentUncheckedCreateWithoutUserInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   allocations?: Prisma.AllocationUncheckedCreateNestedManyWithoutStudentInput
-  fees?: Prisma.FeeUncheckedCreateNestedManyWithoutStudentInput
   complaints?: Prisma.ComplaintUncheckedCreateNestedManyWithoutStudentInput
-  visitors?: Prisma.VisitorUncheckedCreateNestedManyWithoutStudentInput
+  fees?: Prisma.FeeUncheckedCreateNestedManyWithoutStudentInput
   leaveRequests?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutStudentInput
+  visitors?: Prisma.VisitorUncheckedCreateNestedManyWithoutStudentInput
 }
 
 export type StudentCreateOrConnectWithoutUserInput = {
@@ -783,10 +783,10 @@ export type StudentUpdateWithoutUserInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   allocations?: Prisma.AllocationUpdateManyWithoutStudentNestedInput
-  fees?: Prisma.FeeUpdateManyWithoutStudentNestedInput
   complaints?: Prisma.ComplaintUpdateManyWithoutStudentNestedInput
-  visitors?: Prisma.VisitorUpdateManyWithoutStudentNestedInput
+  fees?: Prisma.FeeUpdateManyWithoutStudentNestedInput
   leaveRequests?: Prisma.LeaveRequestUpdateManyWithoutStudentNestedInput
+  visitors?: Prisma.VisitorUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentUncheckedUpdateWithoutUserInput = {
@@ -806,10 +806,10 @@ export type StudentUncheckedUpdateWithoutUserInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   allocations?: Prisma.AllocationUncheckedUpdateManyWithoutStudentNestedInput
-  fees?: Prisma.FeeUncheckedUpdateManyWithoutStudentNestedInput
   complaints?: Prisma.ComplaintUncheckedUpdateManyWithoutStudentNestedInput
-  visitors?: Prisma.VisitorUncheckedUpdateManyWithoutStudentNestedInput
+  fees?: Prisma.FeeUncheckedUpdateManyWithoutStudentNestedInput
   leaveRequests?: Prisma.LeaveRequestUncheckedUpdateManyWithoutStudentNestedInput
+  visitors?: Prisma.VisitorUncheckedUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentCreateWithoutAllocationsInput = {
@@ -828,11 +828,11 @@ export type StudentCreateWithoutAllocationsInput = {
   checkOutDate?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  user: Prisma.UserCreateNestedOneWithoutStudentInput
-  fees?: Prisma.FeeCreateNestedManyWithoutStudentInput
   complaints?: Prisma.ComplaintCreateNestedManyWithoutStudentInput
-  visitors?: Prisma.VisitorCreateNestedManyWithoutStudentInput
+  fees?: Prisma.FeeCreateNestedManyWithoutStudentInput
   leaveRequests?: Prisma.LeaveRequestCreateNestedManyWithoutStudentInput
+  user: Prisma.UserCreateNestedOneWithoutStudentInput
+  visitors?: Prisma.VisitorCreateNestedManyWithoutStudentInput
 }
 
 export type StudentUncheckedCreateWithoutAllocationsInput = {
@@ -852,10 +852,10 @@ export type StudentUncheckedCreateWithoutAllocationsInput = {
   checkOutDate?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  fees?: Prisma.FeeUncheckedCreateNestedManyWithoutStudentInput
   complaints?: Prisma.ComplaintUncheckedCreateNestedManyWithoutStudentInput
-  visitors?: Prisma.VisitorUncheckedCreateNestedManyWithoutStudentInput
+  fees?: Prisma.FeeUncheckedCreateNestedManyWithoutStudentInput
   leaveRequests?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutStudentInput
+  visitors?: Prisma.VisitorUncheckedCreateNestedManyWithoutStudentInput
 }
 
 export type StudentCreateOrConnectWithoutAllocationsInput = {
@@ -890,11 +890,11 @@ export type StudentUpdateWithoutAllocationsInput = {
   checkOutDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  user?: Prisma.UserUpdateOneRequiredWithoutStudentNestedInput
-  fees?: Prisma.FeeUpdateManyWithoutStudentNestedInput
   complaints?: Prisma.ComplaintUpdateManyWithoutStudentNestedInput
-  visitors?: Prisma.VisitorUpdateManyWithoutStudentNestedInput
+  fees?: Prisma.FeeUpdateManyWithoutStudentNestedInput
   leaveRequests?: Prisma.LeaveRequestUpdateManyWithoutStudentNestedInput
+  user?: Prisma.UserUpdateOneRequiredWithoutStudentNestedInput
+  visitors?: Prisma.VisitorUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentUncheckedUpdateWithoutAllocationsInput = {
@@ -914,10 +914,10 @@ export type StudentUncheckedUpdateWithoutAllocationsInput = {
   checkOutDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  fees?: Prisma.FeeUncheckedUpdateManyWithoutStudentNestedInput
   complaints?: Prisma.ComplaintUncheckedUpdateManyWithoutStudentNestedInput
-  visitors?: Prisma.VisitorUncheckedUpdateManyWithoutStudentNestedInput
+  fees?: Prisma.FeeUncheckedUpdateManyWithoutStudentNestedInput
   leaveRequests?: Prisma.LeaveRequestUncheckedUpdateManyWithoutStudentNestedInput
+  visitors?: Prisma.VisitorUncheckedUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentCreateWithoutFeesInput = {
@@ -936,11 +936,11 @@ export type StudentCreateWithoutFeesInput = {
   checkOutDate?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  user: Prisma.UserCreateNestedOneWithoutStudentInput
   allocations?: Prisma.AllocationCreateNestedManyWithoutStudentInput
   complaints?: Prisma.ComplaintCreateNestedManyWithoutStudentInput
-  visitors?: Prisma.VisitorCreateNestedManyWithoutStudentInput
   leaveRequests?: Prisma.LeaveRequestCreateNestedManyWithoutStudentInput
+  user: Prisma.UserCreateNestedOneWithoutStudentInput
+  visitors?: Prisma.VisitorCreateNestedManyWithoutStudentInput
 }
 
 export type StudentUncheckedCreateWithoutFeesInput = {
@@ -962,8 +962,8 @@ export type StudentUncheckedCreateWithoutFeesInput = {
   updatedAt?: Date | string
   allocations?: Prisma.AllocationUncheckedCreateNestedManyWithoutStudentInput
   complaints?: Prisma.ComplaintUncheckedCreateNestedManyWithoutStudentInput
-  visitors?: Prisma.VisitorUncheckedCreateNestedManyWithoutStudentInput
   leaveRequests?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutStudentInput
+  visitors?: Prisma.VisitorUncheckedCreateNestedManyWithoutStudentInput
 }
 
 export type StudentCreateOrConnectWithoutFeesInput = {
@@ -998,11 +998,11 @@ export type StudentUpdateWithoutFeesInput = {
   checkOutDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  user?: Prisma.UserUpdateOneRequiredWithoutStudentNestedInput
   allocations?: Prisma.AllocationUpdateManyWithoutStudentNestedInput
   complaints?: Prisma.ComplaintUpdateManyWithoutStudentNestedInput
-  visitors?: Prisma.VisitorUpdateManyWithoutStudentNestedInput
   leaveRequests?: Prisma.LeaveRequestUpdateManyWithoutStudentNestedInput
+  user?: Prisma.UserUpdateOneRequiredWithoutStudentNestedInput
+  visitors?: Prisma.VisitorUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentUncheckedUpdateWithoutFeesInput = {
@@ -1024,8 +1024,8 @@ export type StudentUncheckedUpdateWithoutFeesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   allocations?: Prisma.AllocationUncheckedUpdateManyWithoutStudentNestedInput
   complaints?: Prisma.ComplaintUncheckedUpdateManyWithoutStudentNestedInput
-  visitors?: Prisma.VisitorUncheckedUpdateManyWithoutStudentNestedInput
   leaveRequests?: Prisma.LeaveRequestUncheckedUpdateManyWithoutStudentNestedInput
+  visitors?: Prisma.VisitorUncheckedUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentCreateWithoutComplaintsInput = {
@@ -1044,11 +1044,11 @@ export type StudentCreateWithoutComplaintsInput = {
   checkOutDate?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  user: Prisma.UserCreateNestedOneWithoutStudentInput
   allocations?: Prisma.AllocationCreateNestedManyWithoutStudentInput
   fees?: Prisma.FeeCreateNestedManyWithoutStudentInput
-  visitors?: Prisma.VisitorCreateNestedManyWithoutStudentInput
   leaveRequests?: Prisma.LeaveRequestCreateNestedManyWithoutStudentInput
+  user: Prisma.UserCreateNestedOneWithoutStudentInput
+  visitors?: Prisma.VisitorCreateNestedManyWithoutStudentInput
 }
 
 export type StudentUncheckedCreateWithoutComplaintsInput = {
@@ -1070,8 +1070,8 @@ export type StudentUncheckedCreateWithoutComplaintsInput = {
   updatedAt?: Date | string
   allocations?: Prisma.AllocationUncheckedCreateNestedManyWithoutStudentInput
   fees?: Prisma.FeeUncheckedCreateNestedManyWithoutStudentInput
-  visitors?: Prisma.VisitorUncheckedCreateNestedManyWithoutStudentInput
   leaveRequests?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutStudentInput
+  visitors?: Prisma.VisitorUncheckedCreateNestedManyWithoutStudentInput
 }
 
 export type StudentCreateOrConnectWithoutComplaintsInput = {
@@ -1106,11 +1106,11 @@ export type StudentUpdateWithoutComplaintsInput = {
   checkOutDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  user?: Prisma.UserUpdateOneRequiredWithoutStudentNestedInput
   allocations?: Prisma.AllocationUpdateManyWithoutStudentNestedInput
   fees?: Prisma.FeeUpdateManyWithoutStudentNestedInput
-  visitors?: Prisma.VisitorUpdateManyWithoutStudentNestedInput
   leaveRequests?: Prisma.LeaveRequestUpdateManyWithoutStudentNestedInput
+  user?: Prisma.UserUpdateOneRequiredWithoutStudentNestedInput
+  visitors?: Prisma.VisitorUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentUncheckedUpdateWithoutComplaintsInput = {
@@ -1132,8 +1132,8 @@ export type StudentUncheckedUpdateWithoutComplaintsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   allocations?: Prisma.AllocationUncheckedUpdateManyWithoutStudentNestedInput
   fees?: Prisma.FeeUncheckedUpdateManyWithoutStudentNestedInput
-  visitors?: Prisma.VisitorUncheckedUpdateManyWithoutStudentNestedInput
   leaveRequests?: Prisma.LeaveRequestUncheckedUpdateManyWithoutStudentNestedInput
+  visitors?: Prisma.VisitorUncheckedUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentCreateWithoutVisitorsInput = {
@@ -1152,11 +1152,11 @@ export type StudentCreateWithoutVisitorsInput = {
   checkOutDate?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  user: Prisma.UserCreateNestedOneWithoutStudentInput
   allocations?: Prisma.AllocationCreateNestedManyWithoutStudentInput
-  fees?: Prisma.FeeCreateNestedManyWithoutStudentInput
   complaints?: Prisma.ComplaintCreateNestedManyWithoutStudentInput
+  fees?: Prisma.FeeCreateNestedManyWithoutStudentInput
   leaveRequests?: Prisma.LeaveRequestCreateNestedManyWithoutStudentInput
+  user: Prisma.UserCreateNestedOneWithoutStudentInput
 }
 
 export type StudentUncheckedCreateWithoutVisitorsInput = {
@@ -1177,8 +1177,8 @@ export type StudentUncheckedCreateWithoutVisitorsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   allocations?: Prisma.AllocationUncheckedCreateNestedManyWithoutStudentInput
-  fees?: Prisma.FeeUncheckedCreateNestedManyWithoutStudentInput
   complaints?: Prisma.ComplaintUncheckedCreateNestedManyWithoutStudentInput
+  fees?: Prisma.FeeUncheckedCreateNestedManyWithoutStudentInput
   leaveRequests?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutStudentInput
 }
 
@@ -1214,11 +1214,11 @@ export type StudentUpdateWithoutVisitorsInput = {
   checkOutDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  user?: Prisma.UserUpdateOneRequiredWithoutStudentNestedInput
   allocations?: Prisma.AllocationUpdateManyWithoutStudentNestedInput
-  fees?: Prisma.FeeUpdateManyWithoutStudentNestedInput
   complaints?: Prisma.ComplaintUpdateManyWithoutStudentNestedInput
+  fees?: Prisma.FeeUpdateManyWithoutStudentNestedInput
   leaveRequests?: Prisma.LeaveRequestUpdateManyWithoutStudentNestedInput
+  user?: Prisma.UserUpdateOneRequiredWithoutStudentNestedInput
 }
 
 export type StudentUncheckedUpdateWithoutVisitorsInput = {
@@ -1239,8 +1239,8 @@ export type StudentUncheckedUpdateWithoutVisitorsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   allocations?: Prisma.AllocationUncheckedUpdateManyWithoutStudentNestedInput
-  fees?: Prisma.FeeUncheckedUpdateManyWithoutStudentNestedInput
   complaints?: Prisma.ComplaintUncheckedUpdateManyWithoutStudentNestedInput
+  fees?: Prisma.FeeUncheckedUpdateManyWithoutStudentNestedInput
   leaveRequests?: Prisma.LeaveRequestUncheckedUpdateManyWithoutStudentNestedInput
 }
 
@@ -1260,10 +1260,10 @@ export type StudentCreateWithoutLeaveRequestsInput = {
   checkOutDate?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  user: Prisma.UserCreateNestedOneWithoutStudentInput
   allocations?: Prisma.AllocationCreateNestedManyWithoutStudentInput
-  fees?: Prisma.FeeCreateNestedManyWithoutStudentInput
   complaints?: Prisma.ComplaintCreateNestedManyWithoutStudentInput
+  fees?: Prisma.FeeCreateNestedManyWithoutStudentInput
+  user: Prisma.UserCreateNestedOneWithoutStudentInput
   visitors?: Prisma.VisitorCreateNestedManyWithoutStudentInput
 }
 
@@ -1285,8 +1285,8 @@ export type StudentUncheckedCreateWithoutLeaveRequestsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   allocations?: Prisma.AllocationUncheckedCreateNestedManyWithoutStudentInput
-  fees?: Prisma.FeeUncheckedCreateNestedManyWithoutStudentInput
   complaints?: Prisma.ComplaintUncheckedCreateNestedManyWithoutStudentInput
+  fees?: Prisma.FeeUncheckedCreateNestedManyWithoutStudentInput
   visitors?: Prisma.VisitorUncheckedCreateNestedManyWithoutStudentInput
 }
 
@@ -1322,10 +1322,10 @@ export type StudentUpdateWithoutLeaveRequestsInput = {
   checkOutDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  user?: Prisma.UserUpdateOneRequiredWithoutStudentNestedInput
   allocations?: Prisma.AllocationUpdateManyWithoutStudentNestedInput
-  fees?: Prisma.FeeUpdateManyWithoutStudentNestedInput
   complaints?: Prisma.ComplaintUpdateManyWithoutStudentNestedInput
+  fees?: Prisma.FeeUpdateManyWithoutStudentNestedInput
+  user?: Prisma.UserUpdateOneRequiredWithoutStudentNestedInput
   visitors?: Prisma.VisitorUpdateManyWithoutStudentNestedInput
 }
 
@@ -1347,8 +1347,8 @@ export type StudentUncheckedUpdateWithoutLeaveRequestsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   allocations?: Prisma.AllocationUncheckedUpdateManyWithoutStudentNestedInput
-  fees?: Prisma.FeeUncheckedUpdateManyWithoutStudentNestedInput
   complaints?: Prisma.ComplaintUncheckedUpdateManyWithoutStudentNestedInput
+  fees?: Prisma.FeeUncheckedUpdateManyWithoutStudentNestedInput
   visitors?: Prisma.VisitorUncheckedUpdateManyWithoutStudentNestedInput
 }
 
@@ -1359,18 +1359,18 @@ export type StudentUncheckedUpdateWithoutLeaveRequestsInput = {
 
 export type StudentCountOutputType = {
   allocations: number
-  fees: number
   complaints: number
-  visitors: number
+  fees: number
   leaveRequests: number
+  visitors: number
 }
 
 export type StudentCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   allocations?: boolean | StudentCountOutputTypeCountAllocationsArgs
-  fees?: boolean | StudentCountOutputTypeCountFeesArgs
   complaints?: boolean | StudentCountOutputTypeCountComplaintsArgs
-  visitors?: boolean | StudentCountOutputTypeCountVisitorsArgs
+  fees?: boolean | StudentCountOutputTypeCountFeesArgs
   leaveRequests?: boolean | StudentCountOutputTypeCountLeaveRequestsArgs
+  visitors?: boolean | StudentCountOutputTypeCountVisitorsArgs
 }
 
 /**
@@ -1393,13 +1393,6 @@ export type StudentCountOutputTypeCountAllocationsArgs<ExtArgs extends runtime.T
 /**
  * StudentCountOutputType without action
  */
-export type StudentCountOutputTypeCountFeesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.FeeWhereInput
-}
-
-/**
- * StudentCountOutputType without action
- */
 export type StudentCountOutputTypeCountComplaintsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.ComplaintWhereInput
 }
@@ -1407,8 +1400,8 @@ export type StudentCountOutputTypeCountComplaintsArgs<ExtArgs extends runtime.Ty
 /**
  * StudentCountOutputType without action
  */
-export type StudentCountOutputTypeCountVisitorsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.VisitorWhereInput
+export type StudentCountOutputTypeCountFeesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.FeeWhereInput
 }
 
 /**
@@ -1416,6 +1409,13 @@ export type StudentCountOutputTypeCountVisitorsArgs<ExtArgs extends runtime.Type
  */
 export type StudentCountOutputTypeCountLeaveRequestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.LeaveRequestWhereInput
+}
+
+/**
+ * StudentCountOutputType without action
+ */
+export type StudentCountOutputTypeCountVisitorsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.VisitorWhereInput
 }
 
 
@@ -1436,12 +1436,12 @@ export type StudentSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   checkOutDate?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   allocations?: boolean | Prisma.Student$allocationsArgs<ExtArgs>
-  fees?: boolean | Prisma.Student$feesArgs<ExtArgs>
   complaints?: boolean | Prisma.Student$complaintsArgs<ExtArgs>
-  visitors?: boolean | Prisma.Student$visitorsArgs<ExtArgs>
+  fees?: boolean | Prisma.Student$feesArgs<ExtArgs>
   leaveRequests?: boolean | Prisma.Student$leaveRequestsArgs<ExtArgs>
+  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  visitors?: boolean | Prisma.Student$visitorsArgs<ExtArgs>
   _count?: boolean | Prisma.StudentCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["student"]>
 
@@ -1506,12 +1506,12 @@ export type StudentSelectScalar = {
 
 export type StudentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "studentCode" | "phone" | "dateOfBirth" | "gender" | "address" | "institution" | "idDocumentUrl" | "guardianName" | "guardianPhone" | "guardianRelation" | "checkInDate" | "checkOutDate" | "createdAt" | "updatedAt", ExtArgs["result"]["student"]>
 export type StudentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   allocations?: boolean | Prisma.Student$allocationsArgs<ExtArgs>
-  fees?: boolean | Prisma.Student$feesArgs<ExtArgs>
   complaints?: boolean | Prisma.Student$complaintsArgs<ExtArgs>
-  visitors?: boolean | Prisma.Student$visitorsArgs<ExtArgs>
+  fees?: boolean | Prisma.Student$feesArgs<ExtArgs>
   leaveRequests?: boolean | Prisma.Student$leaveRequestsArgs<ExtArgs>
+  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  visitors?: boolean | Prisma.Student$visitorsArgs<ExtArgs>
   _count?: boolean | Prisma.StudentCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type StudentIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1524,12 +1524,12 @@ export type StudentIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
 export type $StudentPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Student"
   objects: {
-    user: Prisma.$UserPayload<ExtArgs>
     allocations: Prisma.$AllocationPayload<ExtArgs>[]
-    fees: Prisma.$FeePayload<ExtArgs>[]
     complaints: Prisma.$ComplaintPayload<ExtArgs>[]
-    visitors: Prisma.$VisitorPayload<ExtArgs>[]
+    fees: Prisma.$FeePayload<ExtArgs>[]
     leaveRequests: Prisma.$LeaveRequestPayload<ExtArgs>[]
+    user: Prisma.$UserPayload<ExtArgs>
+    visitors: Prisma.$VisitorPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1942,12 +1942,12 @@ readonly fields: StudentFieldRefs;
  */
 export interface Prisma__StudentClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   allocations<T extends Prisma.Student$allocationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Student$allocationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AllocationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  fees<T extends Prisma.Student$feesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Student$feesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FeePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   complaints<T extends Prisma.Student$complaintsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Student$complaintsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ComplaintPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  visitors<T extends Prisma.Student$visitorsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Student$visitorsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$VisitorPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  fees<T extends Prisma.Student$feesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Student$feesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FeePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   leaveRequests<T extends Prisma.Student$leaveRequestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Student$leaveRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LeaveRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  visitors<T extends Prisma.Student$visitorsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Student$visitorsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$VisitorPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2418,30 +2418,6 @@ export type Student$allocationsArgs<ExtArgs extends runtime.Types.Extensions.Int
 }
 
 /**
- * Student.fees
- */
-export type Student$feesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Fee
-   */
-  select?: Prisma.FeeSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the Fee
-   */
-  omit?: Prisma.FeeOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.FeeInclude<ExtArgs> | null
-  where?: Prisma.FeeWhereInput
-  orderBy?: Prisma.FeeOrderByWithRelationInput | Prisma.FeeOrderByWithRelationInput[]
-  cursor?: Prisma.FeeWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.FeeScalarFieldEnum | Prisma.FeeScalarFieldEnum[]
-}
-
-/**
  * Student.complaints
  */
 export type Student$complaintsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2466,27 +2442,27 @@ export type Student$complaintsArgs<ExtArgs extends runtime.Types.Extensions.Inte
 }
 
 /**
- * Student.visitors
+ * Student.fees
  */
-export type Student$visitorsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type Student$feesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the Visitor
+   * Select specific fields to fetch from the Fee
    */
-  select?: Prisma.VisitorSelect<ExtArgs> | null
+  select?: Prisma.FeeSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the Visitor
+   * Omit specific fields from the Fee
    */
-  omit?: Prisma.VisitorOmit<ExtArgs> | null
+  omit?: Prisma.FeeOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.VisitorInclude<ExtArgs> | null
-  where?: Prisma.VisitorWhereInput
-  orderBy?: Prisma.VisitorOrderByWithRelationInput | Prisma.VisitorOrderByWithRelationInput[]
-  cursor?: Prisma.VisitorWhereUniqueInput
+  include?: Prisma.FeeInclude<ExtArgs> | null
+  where?: Prisma.FeeWhereInput
+  orderBy?: Prisma.FeeOrderByWithRelationInput | Prisma.FeeOrderByWithRelationInput[]
+  cursor?: Prisma.FeeWhereUniqueInput
   take?: number
   skip?: number
-  distinct?: Prisma.VisitorScalarFieldEnum | Prisma.VisitorScalarFieldEnum[]
+  distinct?: Prisma.FeeScalarFieldEnum | Prisma.FeeScalarFieldEnum[]
 }
 
 /**
@@ -2511,6 +2487,30 @@ export type Student$leaveRequestsArgs<ExtArgs extends runtime.Types.Extensions.I
   take?: number
   skip?: number
   distinct?: Prisma.LeaveRequestScalarFieldEnum | Prisma.LeaveRequestScalarFieldEnum[]
+}
+
+/**
+ * Student.visitors
+ */
+export type Student$visitorsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Visitor
+   */
+  select?: Prisma.VisitorSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Visitor
+   */
+  omit?: Prisma.VisitorOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.VisitorInclude<ExtArgs> | null
+  where?: Prisma.VisitorWhereInput
+  orderBy?: Prisma.VisitorOrderByWithRelationInput | Prisma.VisitorOrderByWithRelationInput[]
+  cursor?: Prisma.VisitorWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.VisitorScalarFieldEnum | Prisma.VisitorScalarFieldEnum[]
 }
 
 /**

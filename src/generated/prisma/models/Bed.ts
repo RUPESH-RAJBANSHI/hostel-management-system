@@ -174,8 +174,8 @@ export type BedWhereInput = {
   roomId?: Prisma.StringFilter<"Bed"> | string
   label?: Prisma.StringFilter<"Bed"> | string
   status?: Prisma.EnumBedStatusFilter<"Bed"> | $Enums.BedStatus
-  room?: Prisma.XOR<Prisma.RoomScalarRelationFilter, Prisma.RoomWhereInput>
   allocations?: Prisma.AllocationListRelationFilter
+  room?: Prisma.XOR<Prisma.RoomScalarRelationFilter, Prisma.RoomWhereInput>
 }
 
 export type BedOrderByWithRelationInput = {
@@ -183,8 +183,8 @@ export type BedOrderByWithRelationInput = {
   roomId?: Prisma.SortOrder
   label?: Prisma.SortOrder
   status?: Prisma.SortOrder
-  room?: Prisma.RoomOrderByWithRelationInput
   allocations?: Prisma.AllocationOrderByRelationAggregateInput
+  room?: Prisma.RoomOrderByWithRelationInput
 }
 
 export type BedWhereUniqueInput = Prisma.AtLeast<{
@@ -196,8 +196,8 @@ export type BedWhereUniqueInput = Prisma.AtLeast<{
   roomId?: Prisma.StringFilter<"Bed"> | string
   label?: Prisma.StringFilter<"Bed"> | string
   status?: Prisma.EnumBedStatusFilter<"Bed"> | $Enums.BedStatus
-  room?: Prisma.XOR<Prisma.RoomScalarRelationFilter, Prisma.RoomWhereInput>
   allocations?: Prisma.AllocationListRelationFilter
+  room?: Prisma.XOR<Prisma.RoomScalarRelationFilter, Prisma.RoomWhereInput>
 }, "id" | "roomId_label">
 
 export type BedOrderByWithAggregationInput = {
@@ -224,8 +224,8 @@ export type BedCreateInput = {
   id?: string
   label: string
   status?: $Enums.BedStatus
-  room: Prisma.RoomCreateNestedOneWithoutBedsInput
   allocations?: Prisma.AllocationCreateNestedManyWithoutBedInput
+  room: Prisma.RoomCreateNestedOneWithoutBedsInput
 }
 
 export type BedUncheckedCreateInput = {
@@ -240,8 +240,8 @@ export type BedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   label?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumBedStatusFieldUpdateOperationsInput | $Enums.BedStatus
-  room?: Prisma.RoomUpdateOneRequiredWithoutBedsNestedInput
   allocations?: Prisma.AllocationUpdateManyWithoutBedNestedInput
+  room?: Prisma.RoomUpdateOneRequiredWithoutBedsNestedInput
 }
 
 export type BedUncheckedUpdateInput = {
@@ -529,8 +529,8 @@ export type BedSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = ru
   roomId?: boolean
   label?: boolean
   status?: boolean
-  room?: boolean | Prisma.RoomDefaultArgs<ExtArgs>
   allocations?: boolean | Prisma.Bed$allocationsArgs<ExtArgs>
+  room?: boolean | Prisma.RoomDefaultArgs<ExtArgs>
   _count?: boolean | Prisma.BedCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["bed"]>
 
@@ -559,8 +559,8 @@ export type BedSelectScalar = {
 
 export type BedOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "roomId" | "label" | "status", ExtArgs["result"]["bed"]>
 export type BedInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  room?: boolean | Prisma.RoomDefaultArgs<ExtArgs>
   allocations?: boolean | Prisma.Bed$allocationsArgs<ExtArgs>
+  room?: boolean | Prisma.RoomDefaultArgs<ExtArgs>
   _count?: boolean | Prisma.BedCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type BedIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -573,8 +573,8 @@ export type BedIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
 export type $BedPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Bed"
   objects: {
-    room: Prisma.$RoomPayload<ExtArgs>
     allocations: Prisma.$AllocationPayload<ExtArgs>[]
+    room: Prisma.$RoomPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -975,8 +975,8 @@ readonly fields: BedFieldRefs;
  */
 export interface Prisma__BedClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  room<T extends Prisma.RoomDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.RoomDefaultArgs<ExtArgs>>): Prisma.Prisma__RoomClient<runtime.Types.Result.GetResult<Prisma.$RoomPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   allocations<T extends Prisma.Bed$allocationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Bed$allocationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AllocationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  room<T extends Prisma.RoomDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.RoomDefaultArgs<ExtArgs>>): Prisma.Prisma__RoomClient<runtime.Types.Result.GetResult<Prisma.$RoomPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
