@@ -436,9 +436,17 @@ export default async function DashboardPage() {
 
           <section className="grid gap-5 lg:grid-cols-2">
             <div className="group rounded-2xl border border-gray-100 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
-              <h3 className="text-lg font-bold tracking-tight text-[#17143A]">
-                My Complaints
-              </h3>
+              <div className="flex items-center justify-between gap-3">
+                <h3 className="text-lg font-bold tracking-tight text-[#17143A]">
+                  My Complaints
+                </h3>
+                <Link
+                  href="/complaints/new"
+                  className="text-sm font-medium text-indigo-600 hover:underline"
+                >
+                  Submit complaint
+                </Link>
+              </div>
 
               {student.complaints.length === 0 ? (
                 <p className="mt-4 text-sm text-gray-500">
