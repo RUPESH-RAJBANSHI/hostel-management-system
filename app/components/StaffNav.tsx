@@ -13,6 +13,7 @@ const links = [
   { href: "/students", label: "Students", roles: ["ADMIN", "WARDEN"] },
   { href: "/fees", label: "Fees", roles: ["ADMIN", "WARDEN"] },
   { href: "/complaints", label: "Complaints", roles: ["ADMIN", "WARDEN"] },
+  { href: "/leave-requests", label: "Leave Requests", roles: ["ADMIN", "WARDEN"] },
 ];
 
 // Small spinner that appears inside a link while its page is loading.
