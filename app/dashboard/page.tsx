@@ -107,6 +107,42 @@ function statusClass(status: string) {
   }
 }
 
+type FeeTableItem = {
+  id: string;
+  title: string;
+  amount: unknown;
+  status: string;
+  dueDate: Date;
+  payments: Array<{ amount: unknown }>;
+};
+
+type ComplaintItemData = {
+  id: string;
+  title: string;
+  description: string;
+  status: string;
+  priority: string;
+  createdAt: Date;
+  resolution: string | null;
+};
+
+type LeaveItemData = {
+  id: string;
+  reason: string;
+  status: string;
+  fromDate: Date;
+  toDate: Date;
+};
+
+type VisitorTableItem = {
+  id: string;
+  name: string;
+  relation: string | null;
+  purpose: string | null;
+  checkIn: Date;
+  checkOut: Date | null;
+};
+
 export default async function DashboardPage() {
   const user = await requireUser();
 
@@ -1042,7 +1078,7 @@ function ReadMore({ children }: { children: ReactNode }) {
   );
 }
 
-function FeeTable({ fees }: { fees: Array<any> }) {
+function FeeTable({ fees }: { fees: FeeTableItem[] }) {
   return (
     <table className="w-full min-w-[650px] text-left text-sm">
       <thead className="bg-[#F5F3FF] text-[#5145CD]">
@@ -1089,7 +1125,7 @@ function FeeTable({ fees }: { fees: Array<any> }) {
   );
 }
 
-function ComplaintItem({ complaint }: { complaint: any }) {
+function ComplaintItem({ complaint }: { complaint: ComplaintItemData }) {
   return (
     <div className="rounded-xl border border-gray-100 bg-[#FAF9FF] p-4 transition-colors hover:border-[#C6B8FF]">
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -1115,7 +1151,7 @@ function ComplaintItem({ complaint }: { complaint: any }) {
   );
 }
 
-function LeaveItem({ request }: { request: any }) {
+function LeaveItem({ request }: { request: LeaveItemData }) {
   return (
     <div className="rounded-xl border border-gray-100 bg-[#FAF9FF] p-4 transition-colors hover:border-[#C6B8FF]">
       <div className="flex items-center justify-between gap-2">
@@ -1135,7 +1171,7 @@ function LeaveItem({ request }: { request: any }) {
   );
 }
 
-function VisitorTable({ visitors }: { visitors: Array<any> }) {
+function VisitorTable({ visitors }: { visitors: VisitorTableItem[] }) {
   return (
     <table className="w-full min-w-[500px] text-left text-sm">
       <thead className="bg-[#F5F3FF] text-[#5145CD]">

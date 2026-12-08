@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useActionState } from "react";
 import { useFormStatus } from "react-dom";
 import {
@@ -270,12 +271,12 @@ export default function StudentForm({ mode, student }: Props) {
 
       {/* Actions */}
       <div className="flex flex-wrap items-center justify-end gap-3 border-t border-gray-200 pt-5">
-        <a
+        <Link
           href="/students"
           className="rounded-lg border border-gray-300 px-6 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-gray-100"
         >
           Cancel
-        </a>
+        </Link>
 
         <SubmitButton mode={mode} />
       </div>

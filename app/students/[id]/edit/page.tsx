@@ -63,7 +63,7 @@ export default async function EditStudentPage({
         <h1 className="mt-3 text-2xl font-bold text-gray-900">Edit Student</h1>
 
         <p className="mt-1 text-sm text-gray-500">
-          Update the student's personal and guardian information.
+          Update the student&apos;s personal and guardian information.
         </p>
       </div>
 
