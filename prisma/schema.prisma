@@ -19,6 +19,21 @@ model User {
   allocations  Allocation[] @relation("AllocatedBy")
   payments     Payment[]    @relation("ReceivedBy")
   student      Student?
+  notifications Notification[]
+}
+
+model Notification {
+  id        String           @id @default(cuid())
+  userId    String
+  title     String
+  message   String
+  link      String?
+  type      NotificationType @default(INFO)
+  isRead    Boolean          @default(false)
+  createdAt DateTime         @default(now())
+  user      User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, isRead, createdAt])
 }
 
 model Student {
@@ -214,4 +229,13 @@ enum Priority {
   LOW
   MEDIUM
   HIGH
+}
+
+enum NotificationType {
+  INFO
+  COMPLAINT
+  LEAVE
+  FEE
+  PAYMENT
+  ALLOCATION
 }

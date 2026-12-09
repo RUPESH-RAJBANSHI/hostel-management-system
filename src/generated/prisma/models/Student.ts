@@ -630,10 +630,6 @@ export type NullableDateTimeFieldUpdateOperationsInput = {
   set?: Date | string | null
 }
 
-export type NullableStringFieldUpdateOperationsInput = {
-  set?: string | null
-}
-
 export type StudentCreateNestedOneWithoutAllocationsInput = {
   create?: Prisma.XOR<Prisma.StudentCreateWithoutAllocationsInput, Prisma.StudentUncheckedCreateWithoutAllocationsInput>
   connectOrCreate?: Prisma.StudentCreateOrConnectWithoutAllocationsInput

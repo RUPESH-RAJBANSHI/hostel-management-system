@@ -82,3 +82,15 @@ export const Priority = {
 } as const
 
 export type Priority = (typeof Priority)[keyof typeof Priority]
+
+
+export const NotificationType = {
+  INFO: 'INFO',
+  COMPLAINT: 'COMPLAINT',
+  LEAVE: 'LEAVE',
+  FEE: 'FEE',
+  PAYMENT: 'PAYMENT',
+  ALLOCATION: 'ALLOCATION'
+} as const
+
+export type NotificationType = (typeof NotificationType)[keyof typeof NotificationType]

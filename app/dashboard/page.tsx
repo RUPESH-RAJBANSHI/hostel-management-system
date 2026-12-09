@@ -257,6 +257,9 @@ export default async function DashboardPage() {
       month: "long",
       year: "numeric",
     });
+    const unreadNotifications = await prisma.notification.count({
+      where: { userId: user.id, isRead: false },
+    });
 
     return (
       <main className="min-h-screen bg-[#F7F8FC]">
@@ -268,11 +271,24 @@ export default async function DashboardPage() {
               </h1>
               <p className="text-xs text-[#5B6784]">Student Portal</p>
             </div>
-            <form action={logout}>
-              <button className="rounded-lg border border-[#DDE2EC] px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50">
-                Log out
-              </button>
-            </form>
+            <div className="flex items-center gap-2">
+              <Link
+                href="/notifications"
+                className="relative rounded-lg border border-[#DDE2EC] px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50"
+              >
+                Notifications
+                {unreadNotifications > 0 && (
+                  <span className="ml-2 inline-flex min-w-5 items-center justify-center rounded-full bg-indigo-600 px-1.5 py-0.5 text-xs text-white">
+                    {unreadNotifications}
+                  </span>
+                )}
+              </Link>
+              <form action={logout}>
+                <button className="rounded-lg border border-[#DDE2EC] px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50">
+                  Log out
+                </button>
+              </form>
+            </div>
           </div>
         </header>
 

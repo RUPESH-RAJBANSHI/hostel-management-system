@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { requireRole } from "@/lib/dal";
+import { notifyUsers } from "@/lib/notifications";
 
 const moneySchema = z
   .string()
@@ -81,7 +82,7 @@ export async function createFee(formData: FormData) {
 
   const student = await prisma.student.findUnique({
     where: { id: parsed.data.studentId },
-    select: { id: true },
+    select: { id: true, userId: true },
   });
 
   if (!student) showError("Student not found.");
@@ -95,6 +96,12 @@ export async function createFee(formData: FormData) {
         dueDate: parsed.data.dueDate,
         status: getFeeStatus(parsed.data.amount, 0, parsed.data.dueDate),
       },
+    });
+    await notifyUsers([student.userId], {
+      title: "New hostel fee",
+      message: `${parsed.data.title} — ${centsToDecimal(parsed.data.amount)} due ${parsed.data.dueDate.toISOString().slice(0, 10)}.`,
+      link: "/dashboard",
+      type: "FEE",
     });
   } catch (error) {
     console.error("Fee creation failed:", error);
@@ -122,7 +129,10 @@ export async function recordPayment(formData: FormData) {
       async (tx) => {
         const fee = await tx.fee.findUnique({
           where: { id: parsed.data.feeId },
-          include: { payments: { select: { amount: true } } },
+          include: {
+            payments: { select: { amount: true } },
+            student: { select: { userId: true } },
+          },
         });
 
         if (!fee) throw new Error("Fee not found.");
@@ -155,6 +165,12 @@ export async function recordPayment(formData: FormData) {
           data: {
             status: getFeeStatus(amountCents, newPaidCents, fee.dueDate),
           },
+        });
+        await notifyUsers([fee.student.userId], {
+          title: "Payment recorded",
+          message: `A payment of NPR ${centsToDecimal(paymentCents)} was recorded for ${fee.title}.`,
+          link: "/dashboard",
+          type: "PAYMENT",
         });
       },
       { isolationLevel: "Serializable" },

@@ -8,6 +8,7 @@ type Props = { user: { name: string; role: string } };
 
 const links = [
   { href: "/dashboard", label: "Dashboard" },
+  { href: "/notifications", label: "Notifications" },
   { href: "/profile", label: "Profile", roles: ["STUDENT"] },
   { href: "/buildings", label: "Buildings" },
   { href: "/rooms", label: "Rooms" },

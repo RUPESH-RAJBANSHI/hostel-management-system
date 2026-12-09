@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { requireRole } from "@/lib/dal";
+import { notifyStaff, notifyUsers } from "@/lib/notifications";
 
 const complaintSchema = z.object({
   title: z.string().trim().min(3, "Title must be at least 3 characters").max(100),
@@ -40,7 +41,7 @@ export async function submitComplaint(formData: FormData) {
 
   const student = await prisma.student.findUnique({
     where: { userId: user.id },
-    select: { id: true },
+    select: { id: true, userId: true },
   });
 
   if (!student) {
@@ -55,6 +56,12 @@ export async function submitComplaint(formData: FormData) {
         description: parsed.data.description,
         priority: parsed.data.priority,
       },
+    });
+    await notifyStaff({
+      title: "New complaint submitted",
+      message: `${user.name} submitted: ${parsed.data.title}`,
+      link: "/complaints",
+      type: "COMPLAINT",
     });
   } catch (error) {
     console.error("Complaint submission failed:", error);
@@ -94,7 +101,12 @@ export async function updateComplaint(formData: FormData) {
 
   const complaint = await prisma.complaint.findUnique({
     where: { id: parsed.data.complaintId },
-    select: { id: true, resolvedAt: true },
+    select: {
+      id: true,
+      title: true,
+      resolvedAt: true,
+      student: { select: { userId: true } },
+    },
   });
 
   if (!complaint) {
@@ -109,6 +121,12 @@ export async function updateComplaint(formData: FormData) {
         resolution: parsed.data.resolution ?? null,
         resolvedAt: isResolved ? (complaint.resolvedAt ?? new Date()) : null,
       },
+    });
+    await notifyUsers([complaint.student.userId], {
+      title: `Complaint ${parsed.data.status.toLowerCase().replace("_", " ")}`,
+      message: `${complaint.title}${parsed.data.resolution ? ` — ${parsed.data.resolution}` : ""}`,
+      link: "/dashboard",
+      type: "COMPLAINT",
     });
   } catch (error) {
     console.error("Complaint update failed:", error);

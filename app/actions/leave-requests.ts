@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { requireRole } from "@/lib/dal";
+import { notifyStaff, notifyUsers } from "@/lib/notifications";
 
 const dateSchema = z
   .string()
@@ -48,7 +49,7 @@ export async function submitLeaveRequest(formData: FormData) {
 
   const student = await prisma.student.findUnique({
     where: { userId: user.id },
-    select: { id: true },
+    select: { id: true, userId: true },
   });
 
   if (!student) {
@@ -82,6 +83,12 @@ export async function submitLeaveRequest(formData: FormData) {
         status: "PENDING",
       },
     });
+    await notifyStaff({
+      title: "New leave request",
+      message: `${user.name} submitted a leave request from ${parsed.data.fromDate.toISOString().slice(0, 10)}.`,
+      link: "/leave-requests",
+      type: "LEAVE",
+    });
   } catch (error) {
     console.error("Leave request submission failed:", error);
     redirectWithError("/leave-requests", "Unable to submit your leave request.");
@@ -105,7 +112,14 @@ export async function updateLeaveRequest(formData: FormData) {
 
   const leaveRequest = await prisma.leaveRequest.findUnique({
     where: { id: parsed.data.leaveRequestId },
-    select: { id: true, studentId: true, fromDate: true, toDate: true, status: true },
+    select: {
+      id: true,
+      studentId: true,
+      fromDate: true,
+      toDate: true,
+      status: true,
+      student: { select: { userId: true } },
+    },
   });
 
   if (!leaveRequest) {
@@ -136,6 +150,12 @@ export async function updateLeaveRequest(formData: FormData) {
     await prisma.leaveRequest.update({
       where: { id: leaveRequest.id },
       data: { status: parsed.data.status },
+    });
+    await notifyUsers([leaveRequest.student.userId], {
+      title: `Leave request ${parsed.data.status.toLowerCase()}`,
+      message: `Your leave request for ${leaveRequest.fromDate.toISOString().slice(0, 10)} to ${leaveRequest.toDate.toISOString().slice(0, 10)} was ${parsed.data.status.toLowerCase()}.`,
+      link: "/dashboard",
+      type: "LEAVE",
     });
   } catch (error) {
     console.error("Leave request update failed:", error);
