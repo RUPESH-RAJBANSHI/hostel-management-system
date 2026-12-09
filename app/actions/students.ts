@@ -5,7 +5,7 @@ import bcrypt from "bcryptjs";
 import { z } from "zod";
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
-import { requireRole } from "@/lib/dal";
+import { requireRole, requireUser } from "@/lib/dal";
 
 export type StudentFormState = {
   success?: string;
@@ -99,6 +99,113 @@ function getDatabaseError(error: unknown) {
   }
 
   return "Something went wrong. Please try again.";
+}
+
+const profileSchema = z.object({
+  name: z.string().trim().min(2, "Name must contain at least 2 characters"),
+  email: z.string().trim().email("Enter a valid email"),
+  phone: z.string().trim().min(7, "Enter a valid phone number"),
+  dateOfBirth: optionalDate,
+  gender: optionalText,
+  address: optionalText,
+  institution: optionalText,
+  guardianName: z.string().trim().min(2, "Guardian name is required"),
+  guardianPhone: z.string().trim().min(7, "Enter a valid guardian phone"),
+  guardianRelation: optionalText,
+});
+
+export async function updateOwnProfile(
+  _previousState: StudentFormState,
+  formData: FormData,
+): Promise<StudentFormState> {
+  const user = await requireUser();
+
+  if (user.role !== "STUDENT") {
+    return { error: "Only students can update their own profile." };
+  }
+
+  const fields = [
+    "name",
+    "email",
+    "phone",
+    "dateOfBirth",
+    "gender",
+    "address",
+    "institution",
+    "guardianName",
+    "guardianPhone",
+    "guardianRelation",
+  ];
+  const values = Object.fromEntries(
+    fields.map((field) => [field, String(formData.get(field) ?? "")]),
+  );
+  const parsed = profileSchema.safeParse(values);
+
+  if (!parsed.success) {
+    return {
+      error: "Please correct the highlighted fields.",
+      fieldErrors: getFieldErrors(parsed.error),
+      values,
+    };
+  }
+
+  const data = parsed.data;
+  const email = data.email.toLowerCase();
+
+  try {
+    const student = await prisma.student.findUnique({
+      where: { userId: user.id },
+      select: { id: true, userId: true },
+    });
+
+    if (!student) {
+      return { error: "Student profile not found.", values };
+    }
+
+    const existingUser = await prisma.user.findUnique({
+      where: { email },
+      select: { id: true },
+    });
+
+    if (existingUser && existingUser.id !== user.id) {
+      return {
+        error: "This email is already registered.",
+        fieldErrors: { email: "Email is already in use." },
+        values,
+      };
+    }
+
+    await prisma.$transaction([
+      prisma.user.update({
+        where: { id: student.userId },
+        data: { name: data.name, email },
+      }),
+      prisma.student.update({
+        where: { id: student.id },
+        data: {
+          phone: data.phone,
+          dateOfBirth: data.dateOfBirth,
+          gender: data.gender,
+          address: data.address,
+          institution: data.institution,
+          guardianName: data.guardianName,
+          guardianPhone: data.guardianPhone,
+          guardianRelation: data.guardianRelation,
+        },
+      }),
+    ]);
+
+    revalidatePath("/dashboard");
+    revalidatePath("/profile");
+
+    return {
+      success: "Your profile has been updated successfully.",
+      values,
+    };
+  } catch (error) {
+    console.error("Student profile update error:", error);
+    return { error: getDatabaseError(error), values };
+  }
 }
 
 export async function registerStudent(
