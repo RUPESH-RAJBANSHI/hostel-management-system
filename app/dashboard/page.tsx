@@ -5,7 +5,6 @@ import StaffNav from "@/app/components/StaffNav";
 import { requireUser } from "@/lib/dal";
 import { redirect } from "next/navigation";
 
-
 type BedStatus = "AVAILABLE" | "OCCUPIED" | "MAINTENANCE";
 
 type LinkProps = {

@@ -114,6 +114,9 @@ export async function createFee(formData: FormData) {
 
 export async function recordPayment(formData: FormData) {
   const user = await requireRole("ADMIN", "WARDEN");
+  let paymentNotification:
+    | { userId: string; title: string; amountCents: number }
+    | undefined;
 
   const parsed = paymentSchema.safeParse({
     feeId: formData.get("feeId"),
@@ -166,12 +169,11 @@ export async function recordPayment(formData: FormData) {
             status: getFeeStatus(amountCents, newPaidCents, fee.dueDate),
           },
         });
-        await notifyUsers([fee.student.userId], {
-          title: "Payment recorded",
-          message: `A payment of NPR ${centsToDecimal(paymentCents)} was recorded for ${fee.title}.`,
-          link: "/dashboard",
-          type: "PAYMENT",
-        });
+        paymentNotification = {
+          userId: fee.student.userId,
+          title: fee.title,
+          amountCents: paymentCents,
+        };
       },
       { isolationLevel: "Serializable" },
     );
@@ -180,6 +182,19 @@ export async function recordPayment(formData: FormData) {
     showError(
       error instanceof Error ? error.message : "Unable to record payment.",
     );
+  }
+
+  if (paymentNotification) {
+    try {
+      await notifyUsers([paymentNotification.userId], {
+        title: "Payment recorded",
+        message: `A payment of NPR ${centsToDecimal(paymentNotification.amountCents)} was recorded for ${paymentNotification.title}.`,
+        link: "/dashboard",
+        type: "PAYMENT",
+      });
+    } catch (error) {
+      console.error("Payment notification failed:", error);
+    }
   }
 
   revalidatePath("/fees");
