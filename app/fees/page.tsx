@@ -312,6 +312,15 @@ export default async function FeesPage({
                                 {payment.reference
                                   ? ` · Ref: ${payment.reference}`
                                   : ""}
+                                {" "}
+                                <a
+                                  href={`/payments/${payment.id}/receipt`}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="font-medium text-indigo-700 underline"
+                                >
+                                  Receipt
+                                </a>
                               </li>
                             ))}
                           </ul>

@@ -1,36 +1,107 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Hostel Management System
 
-## Getting Started
+A role-based hostel administration system built with Next.js, Prisma, PostgreSQL, and Tailwind CSS.
 
-First, run the development server:
+## Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- Admin/Warden and Student dashboards
+- Student registration, profiles, and account activation
+- Building, room, bed, allocation, transfer, check-in, and check-out management
+- Fee records, partial payments, overdue tracking, and printable receipts
+- Complaint and resolution workflows
+- Leave request submission and approval
+- Visitor check-in and check-out history
+- In-app notifications
+- Student, occupancy, fee, complaint, visitor, and payment reports
+- CSV exports for operational reports
+
+## Requirements
+
+- Node.js 20 or newer
+- pnpm
+- PostgreSQL 14 or newer
+
+## Environment
+
+Create a `.env` file in the project root:
+
+```env
+DATABASE_URL="postgresql://USER:PASSWORD@HOST:5432/DATABASE"
+SESSION_SECRET="replace-with-a-long-random-secret"
+SEED_ADMIN_PASSWORD="replace-with-a-strong-password"
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Generate a session secret with:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```powershell
+node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Local setup
 
-## Learn More
+```powershell
+pnpm install
+pnpm exec prisma migrate deploy
+pnpm exec prisma db seed
+pnpm dev
+```
 
-To learn more about Next.js, take a look at the following resources:
+Open `http://localhost:3000`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The seed command creates:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `admin@hostel.local`
+- Password: `SEED_ADMIN_PASSWORD`, or `ChangeMe123!` if not configured
 
-## Deploy on Vercel
+Change or remove the default password immediately after the first login.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Database changes
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Create a migration after editing `prisma/schema.prisma`:
+
+```powershell
+pnpm exec prisma migrate dev --name describe_the_change
+```
+
+Deploy migrations in production:
+
+```powershell
+pnpm exec prisma migrate deploy
+```
+
+## Validation
+
+```powershell
+pnpm lint
+pnpm build
+pnpm test:e2e
+```
+
+The Playwright suite requires `DATABASE_URL`, `SESSION_SECRET`, a running application server, and Chromium.
+
+Install Chromium with:
+
+```powershell
+pnpm exec playwright install chromium
+```
+
+## Production deployment
+
+Set `DATABASE_URL`, `SESSION_SECRET`, and `NODE_ENV=production` in the deployment environment.
+
+Run migrations before starting the application:
+
+```powershell
+pnpm exec prisma migrate deploy
+pnpm build
+pnpm start
+```
+
+The Next.js standalone build can also be packaged using the included `Dockerfile`:
+
+```powershell
+docker build -t hostel-management .
+docker run --env-file .env -p 3000:3000 hostel-management
+```
+
+Use a managed PostgreSQL database or a persistent container volume. Run regular database backups and test restoration periodically. Do not expose the database publicly.
